@@ -1,0 +1,85 @@
+import os
+import datetime
+import time
+def clr(): # Função para limpar a tela
+    """Limpa a tela do console."""
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+clr()
+
+saque_por_dia = 3
+limite = 1500
+dinheiro =100000
+depositar = 0
+sacar = 0
+historico = []
+hora = datetime.datetime.now().strftime("%H:%M")
+
+
+
+
+historico.clear()
+while (True):
+ 
+ 
+
+ print (f"seu saldo atual: R${dinheiro}")
+ print ("oque o(a) senhor(a) deseja fazer?")
+ açao =str(input("(1-sacar) (2-depositar) (3-extrato) (4-sair)\n"))
+ clr()
+ if ((açao == "1"and saque_por_dia>0) or (açao =="sacar" and saque_por_dia>0)):
+   print (f"limie por saque: 500        limite diario :{saque_por_dia}")
+   sacar = float(input("quanto desejas sacar?: \n"))
+   clr()
+   
+
+   if (sacar > dinheiro or sacar<=0 or sacar>limite or sacar>500):
+       print(f"nao foi possivel realizer o saque,por favor saque ate R${500}")
+   else:
+       print("saque realizado com susesso")
+       dinheiro-=sacar
+       limite -= sacar
+       saque_por_dia-=1
+       historico.append(f"sacou as {hora}: R${sacar}")
+       açao="0"
+
+
+ elif (açao == "2"or açao== "depositar"):
+    depositar = float(input("quanto deseja depositar?:\n"))
+    if(depositar<0):
+       clr()
+       print(f"favor inserir um valor valido ate: R${dinheiro}")
+    else:
+     clr()
+     dinheiro += depositar 
+     print(f"deposito de {depositar} realizado com susesso")
+     historico.append(f"depositou as {hora} : R${depositar}")
+
+
+ elif (açao =="3"or açao=="extrato"):
+  for extrato in historico:
+   print(extrato)
+
+ elif(açao=="4" or açao =="sair"):
+   break
+   
+ 
+ 
+ if(saque_por_dia==0 and açao=="1"):
+    print("voce atingiu seu limite de saque por dia")
+    
+
+ 
+ time.sleep(3)
+ clr()
+ 
+
+ 
+
+
+
+
+    
+
+
+
